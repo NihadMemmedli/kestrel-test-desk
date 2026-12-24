@@ -16,7 +16,7 @@ that proves. Ordinary code produces every figure and the verdict.
     result and the chart.
   - `data/prices-v1.json` is the price history (see below).
 - `tests/` holds the tests of the engine and of the page's operations:
-  `node --test tests/engine.test.mjs tests/page.test.mjs`.
+  `node --test tests/engine.test.mjs tests/page.test.mjs tests/actions.test.mjs`.
 - `tools/build_prices.mjs` rebuilds the price file.
 
 ## Run it
