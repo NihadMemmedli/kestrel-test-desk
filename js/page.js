@@ -8,6 +8,7 @@ import {
   canonicalJson, resultFigures,
 } from './engine.js';
 import { loadDataset } from './data.js';
+import { day, dollars, signedPercent } from './format.js';
 
 const KEPT_KEY = 'kestrel-test-desk.kept.v1';
 const MAX_KEPT = 20;
@@ -63,6 +64,18 @@ function fromBase64Url(text) {
   return new TextDecoder().decode(bytes);
 }
 
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+// A day in both forms: the one the rules take and the one people read.
+function dayBoth(text) {
+  const weekday = WEEKDAYS[new Date(`${text}T00:00:00Z`).getUTCDay()];
+  return { date: text, shown: `${weekday}, ${day(text)}` };
+}
+
+function today() {
+  return dayBoth(new Date().toISOString().slice(0, 10));
+}
+
 function notReady() {
   return { ok: false, reason: state.loadError ? `The price history did not load: ${state.loadError}` : 'The price history is still loading. Try again in a moment.' };
 }
@@ -81,6 +94,13 @@ function brief(result) {
     checks: result.checks.map((c) => ({ id: c.id, status: c.status, text: c.text })),
     years: result.years,
     figures_to_quote: resultFigures(result),
+    as_the_page_shows: {
+      period: `${day(result.period.from)} to ${day(result.period.to)}`,
+      rule_1000_became: dollars(result.summary.rule_1000_became),
+      hold_1000_became: dollars(result.summary.hold_1000_became),
+      rule_return: signedPercent(result.summary.rule_return_percent),
+      hold_return: signedPercent(result.summary.hold_return_percent),
+    },
     link: page.linkFor(result.rule),
     tested_on: { engine: ENGINE_VERSION, prices_to: state.dataset.last_day, price_file_sha256: state.dataset.sha256 },
     reminder: 'This is what happened in the past on daily closing prices. It is not a forecast and not advice.',
@@ -103,6 +123,20 @@ export const page = {
       });
     }
     return readyPromise;
+  },
+
+  // Supplies the price history directly instead of loading it. For tests.
+  useDataset(dataset) {
+    state.dataset = dataset;
+    state.loadError = null;
+    state.rule = null;
+    state.result = null;
+    state.resultIsExample = false;
+    state.tried = new Map();
+    state.kept = readKept();
+    state.keptVersion = 0;
+    readyPromise = Promise.resolve(true);
+    emit('ready');
   },
 
   subscribe(fn) {
@@ -143,7 +177,8 @@ export const page = {
       rules_tested_this_visit: state.tried.size,
       kept_results: state.kept.map((k) => ({ id: k.id, rule_in_words: k.rule_in_words, verdict: k.verdict, period: k.period })),
       kept_version: state.keptVersion,
-      prices_to: state.dataset.last_day,
+      today: today(),
+      prices_to: dayBoth(state.dataset.last_day),
     };
   },
 
