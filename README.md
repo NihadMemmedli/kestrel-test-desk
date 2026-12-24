@@ -15,7 +15,8 @@ that proves. Ordinary code produces every figure and the verdict.
   - `js/builder.js`, `js/report.js`, `js/chart.js` draw the rule sentence, the
     result and the chart.
   - `data/prices-v1.json` is the price history (see below).
-- `tests/` holds the engine tests: `node --test tests/engine.test.mjs`.
+- `tests/` holds the tests of the engine and of the page's operations:
+  `node --test tests/engine.test.mjs tests/page.test.mjs`.
 - `tools/build_prices.mjs` rebuilds the price file.
 
 ## Run it

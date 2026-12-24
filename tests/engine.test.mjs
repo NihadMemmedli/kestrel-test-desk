@@ -1,4 +1,4 @@
-// Tests for the engine. Run:  node --test "tests/*.test.mjs"
+// Tests for the engine. Run:  node --test tests/engine.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
