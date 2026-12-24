@@ -239,6 +239,13 @@ export const page = {
     };
   },
 
+  // Checks quoted figures against the result now on the page.
+  checkClaimOnPage(claimed) {
+    if (!state.dataset) return notReady();
+    if (!state.result) return { ok: false, reason: 'There is no result on the page to compare with. Test the rule first.' };
+    return page.checkClaim(state.result.rule, claimed);
+  },
+
   rulesTested() {
     return state.tried.size;
   },
