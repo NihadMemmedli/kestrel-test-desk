@@ -9,6 +9,7 @@ const form = document.getElementById('rule-form');
 const examples = document.getElementById('examples');
 const slip = document.getElementById('slip');
 const kept = document.getElementById('kept');
+const announce = document.getElementById('announce');
 
 async function start() {
   const loaded = await page.ready();
@@ -29,6 +30,7 @@ async function start() {
     }
     if (what === 'result') {
       renderReport(slip, page.lastResult(), page, { example: page.lastResultIsExample() });
+      if (!page.lastResultIsExample()) announce.textContent = `Tested. ${page.lastResult().verdict.text}`;
     }
     if (what === 'kept') {
       renderKept(kept, page, { onOpen: openRule });
