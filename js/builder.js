@@ -263,10 +263,16 @@ export function mountBuilder(form, page, { onTest }) {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    const hadFocus = form.contains(document.activeElement);
     const outcome = onTest(readRule());
     message = outcome && outcome.ok === false ? outcome.reason : null;
     const line = form.querySelector('.rule-message');
     if (line) line.textContent = message || '';
+    // A test redraws the sentence. Put keyboard focus back where it was.
+    if (hadFocus && !form.contains(document.activeElement)) {
+      const button = form.querySelector('button[type="submit"]');
+      if (button) button.focus({ preventScroll: true });
+    }
   });
 
   // Fonts change the width of the words, so fit the blanks again once they load.
