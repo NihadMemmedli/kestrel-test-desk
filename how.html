@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the test works: Kestrel Test Desk</title>
+  <meta name="description" content="Exactly how Kestrel Test Desk tests a trading rule on past prices, what each check means, and what the test can't tell you.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/desk.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 17.5 9.2 9l4 5.2L21 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="4" r="2" fill="currentColor"/></svg>
+      Kestrel Test Desk
+    </a>
+    <nav class="top-nav" aria-label="Pages">
+      <a href="./">Test a rule</a>
+      <a href="how.html" aria-current="page">How the test works</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="prose">
+      <h1>How the test works</h1>
+      <p>You write a rule. The desk goes through the coin's price history one day at a time and does what the rule says, as if it had been followed since the first day. Then it asks how much the result proves. All of it runs in your browser, in ordinary code. No model decides or adjusts any figure.</p>
+
+      <h2>What happens on each day</h2>
+      <ul>
+        <li>The desk knows one price for each day: the closing price, taken at midnight UTC, in US dollars.</li>
+        <li>If the rule holds nothing and the buy condition is true at that price, it buys with all the money at that price.</li>
+        <li>If the rule holds the coin and a way out is reached, it sells everything at that price. When several ways out are reached on the same day, the loss limit counts first, then the gain target, then the sell condition, then the number of days.</li>
+        <li>It never buys again on the day it sold.</li>
+        <li>Every buy and every sell pays the fee you set.</li>
+        <li>The rule only buys and sells the coin. It never borrows and never bets on a fall.</li>
+        <li>Averages and other measures that need earlier days use the prices from before your start date, so the rule can act from the first day.</li>
+      </ul>
+      <p>The result is compared with the simplest thing anyone could have done: buying once on the first day, paying the fee once, and holding to the end.</p>
+
+      <h2>The checks</h2>
+      <p>A rule that made money in the past may have been good or may have been lucky. Each check looks for one sign of luck. A check is marked "Holds", "Weak" or "Fails". Some lines are marked "Fact": they report a figure without judging it.</p>
+      <ul>
+        <li><strong>Enough trades.</strong> 30 or more holds. 10 to 29 is weak. Fewer than 10 fails, and the desk then refuses to judge the rule at all.</li>
+        <li><strong>Both halves.</strong> The period is cut in the middle. A rule that beat holding in only one half leans on one stretch of time.</li>
+        <li><strong>Without the best trade.</strong> The single best trade is taken out. If the rule then loses money, or falls behind holding, one trade carries the result.</li>
+        <li><strong>Higher costs.</strong> The test is run again with twice the fee. Real trading usually costs more than planned.</li>
+        <li><strong>Nearby rules.</strong> Each number in the rule is moved a quarter up and a quarter down, one at a time. If most of these neighbours do not also win, the result depends on the exact numbers, which is what a rule fitted to the past looks like.</li>
+        <li><strong>Random days.</strong> The desk buys on random days 400 times, holding for the same lengths of time as the rule did. If random timing did as well in more than 10 of every 100 tries, the check is weak. More than 33, and it fails: the rule's timing added little.</li>
+        <li><strong>Worst fall.</strong> A fact: the largest drop from a high point on the way, for the rule and for holding.</li>
+      </ul>
+
+      <h2>The verdict</h2>
+      <p>The sentence at the top of a result is chosen by code from the figures and the checks:</p>
+      <ul>
+        <li>The rule never bought in this period.</li>
+        <li>Too few trades to judge this rule.</li>
+        <li>This rule lost money in this period.</li>
+        <li>This rule made money, but less than simply buying and holding.</li>
+        <li>This rule beat holding in this period, but the evidence is weak. (At least one check is weak or fails.)</li>
+        <li>This rule beat holding and held up on every check here.</li>
+      </ul>
+      <p>Even the last one is a statement about the past.</p>
+
+      <h2>What the test can't tell you</h2>
+      <ul>
+        <li><strong>The future.</strong> Markets change. A rule that worked for ten years can stop working tomorrow.</li>
+        <li><strong>What happened inside a day.</strong> With one price a day, a loss limit is only noticed at the day's close. On a violent day the real loss would have been larger than the limit.</li>
+        <li><strong>Your real price.</strong> The test buys and sells at the day's price exactly. In a fast market you would often get a worse one.</li>
+        <li><strong>Coins that died.</strong> The desk holds coins that are still large today. Rules tested only on survivors look better than they would have at the time.</li>
+        <li><strong>How many rules you tried.</strong> If you test twenty rules and keep the best, the best one is partly luck. The desk counts your tries in a visit and says so, but it can't count what you tried elsewhere.</li>
+      </ul>
+
+      <h2>The prices</h2>
+      <p id="prices-note">The price history comes from Coin Metrics Community Data, used under the CC BY-NC 4.0 licence, rounded to six digits.</p>
+      <div id="coins"></div>
+
+      <h2>Same rule, same result</h2>
+      <p>The test has no hidden state. The same rule on the same price file gives the same figures on any computer, including the random-days check, which draws its random days from the rule itself. Every result carries a link that holds the rule, and the fingerprint of the price file it was tested on, so anyone can run it again and compare.</p>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <p>The desk tests rules on the past. It does not tell you what to buy and it can't see the future. Trading can lose you money.</p>
+    <p>Prices: <a href="https://coinmetrics.io/community-network-data/" rel="noopener">Coin Metrics Community Data</a>, used under <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener">CC BY-NC 4.0</a>, rounded to six digits. One closing price a day, in US dollars.</p>
+    <p>Free and open source. Built by the maker of <a href="https://kestreltrade.app/" rel="noopener">Kestrel Trade</a>.</p>
+  </footer>
+
+  <script type="module" src="js/how.js"></script>
+</body>
+</html>

@@ -95,6 +95,20 @@ function dayCount(n) {
   return n === 1 ? '1 day' : `${n} days`;
 }
 
+const SAY_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+// How a day and a percent are written inside a sentence. The exact figures
+// stay in the result's own fields.
+function sayDay(day) {
+  const [y, m, d] = day.split('-').map(Number);
+  return `${d} ${SAY_MONTHS[m - 1]} ${y}`;
+}
+
+function sayPercent(value) {
+  const abs = Math.abs(value);
+  return abs < 10 ? String(Math.round(abs * 10) / 10) : Math.round(abs).toLocaleString('en-US');
+}
+
 function round(x, digits = 2) {
   const m = 10 ** digits;
   const r = Math.round((x + Number.EPSILON) * m) / m;
@@ -734,10 +748,10 @@ export function runTest(dataset, ruleInput) {
       id: 'both_halves',
       status: halvesAhead === 2 ? 'ok' : halvesAhead === 1 ? 'weak' : 'fail',
       text: halvesAhead === 2
-        ? `It beat holding in both halves of the period (split at ${midDay}).`
+        ? `It beat holding in both halves of the period (split at ${sayDay(midDay)}).`
         : halvesAhead === 1
-          ? `It beat holding in only one half of the period (split at ${midDay}). The result leans on one stretch of time.`
-          : `It did not beat holding in either half of the period (split at ${midDay}).`,
+          ? `It beat holding in only one half of the period (split at ${sayDay(midDay)}). The result leans on one stretch of time.`
+          : `It did not beat holding in either half of the period (split at ${sayDay(midDay)}).`,
       first_half: { rule_percent: percent(ruleFirst), hold_percent: percent(holdFirst) },
       second_half: { rule_percent: percent(ruleSecond), hold_percent: percent(holdSecond) },
       halves_with_a_gain: halvesUp,
@@ -751,16 +765,16 @@ export function runTest(dataset, ruleInput) {
     let status = 'note';
     let text;
     if (!madeMoney) {
-      text = `Without its single best trade the rule ends down ${Math.abs(percent(without))}%.`;
+      text = `Without its single best trade the rule ends down ${sayPercent(percent(without))}%.`;
     } else if (without <= 1) {
       status = 'fail';
-      text = `Without its single best trade (${percent(best)}%) the rule ends down ${Math.abs(percent(without))}%. One trade carries the result.`;
+      text = `Without its single best trade (a gain of ${sayPercent(percent(best))}%) the rule ends down ${sayPercent(percent(without))}%. One trade carries the result.`;
     } else if (beatsHold && without <= holdEnd) {
       status = 'weak';
-      text = `Without its single best trade (${percent(best)}%) the rule ends up ${percent(without)}%, which is less than holding made. One trade carries much of the result.`;
+      text = `Without its single best trade (a gain of ${sayPercent(percent(best))}%) the rule ends up ${sayPercent(percent(without))}%, which is less than holding made. One trade carries much of the result.`;
     } else {
       status = 'ok';
-      text = `Without its single best trade the rule still ends up ${percent(without)}%.`;
+      text = `Without its single best trade the rule still ends up ${sayPercent(percent(without))}%.`;
     }
     checks.push({ id: 'without_best_trade', status, text, return_without_best_percent: percent(without) });
   }
@@ -778,7 +792,7 @@ export function runTest(dataset, ruleInput) {
     checks.push({
       id: 'higher_costs',
       status,
-      text: `With a fee of ${higherFee}% a trade instead of ${rule.fee_percent}%, the rule ends ${percent(costly.end) >= 0 ? 'up' : 'down'} ${Math.abs(percent(costly.end))}%`
+      text: `With a fee of ${higherFee}% a trade instead of ${rule.fee_percent}%, the rule ends ${percent(costly.end) >= 0 ? 'up' : 'down'} ${sayPercent(percent(costly.end))}%`
         + (beatsHold ? (stillAhead ? ' and still beats holding.' : ' and no longer beats holding.') : '.'),
       return_at_higher_fee_percent: percent(costly.end),
     });

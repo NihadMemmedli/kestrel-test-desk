@@ -1,0 +1,755 @@
+/* Kestrel Test Desk.
+   Two voices: the visitor's rule is set in a serif, as something said;
+   everything the desk measures is set in a sans. */
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/instrument-serif-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/instrument-serif-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/geist-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f3f5f9;
+  --sheet: #ffffff;
+  --ink: #0f1729;
+  --mute: #566176;
+  --line: #d8dee8;
+  --blue: #2c56d8;
+  --blue-soft: #e8edfd;
+  --hold: #8a94a6;
+  --ok: #00785a;
+  --weak: #955800;
+  --fail: #bf3048;
+  --note: #64708a;
+  --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --wrap: 70rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+a {
+  color: var(--blue);
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Top line */
+
+.top {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 1.1rem var(--gutter) 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  color: var(--blue);
+}
+
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.25rem;
+  font-size: 0.94rem;
+}
+
+.top-nav a {
+  color: var(--mute);
+  text-decoration: none;
+}
+
+.top-nav a:hover,
+.top-nav a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* The bench: where the rule is written */
+
+main {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 3rem;
+}
+
+.bench {
+  padding: clamp(1.75rem, 5vw, 3.5rem) 0 clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.bench h1 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--blue);
+}
+
+.lede {
+  margin: 0.35rem 0 0;
+  max-width: 62ch;
+  color: var(--mute);
+}
+
+.rule {
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.rule-loading {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  color: var(--mute);
+}
+
+.rule-sentence {
+  margin: 0;
+  max-width: 24em;
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 0.9rem + 3.3vw, 3.05rem);
+  line-height: 1.32;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+
+.blank {
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--blue);
+  background-color: transparent;
+  border: 0;
+  border-bottom: 0.06em solid currentColor;
+  border-radius: 0;
+  padding: 0 0.08em;
+  margin: 0;
+  line-height: 1.1;
+  text-align: center;
+  min-width: 1.2ch;
+  max-width: 100%;
+}
+
+.blank:hover {
+  background-color: var(--blue-soft);
+}
+
+.blank:focus-visible {
+  outline-offset: 3px;
+}
+
+select.blank {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  text-align: left;
+  padding-right: 0.62em;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%232c56d8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.08em center;
+  background-size: 0.42em auto;
+}
+
+.glue {
+  white-space: nowrap;
+}
+
+.way-remove {
+  font: 500 0.85rem/1 var(--sans);
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-left: 0.25rem;
+  padding: 0;
+  vertical-align: middle;
+  color: var(--mute);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.way-remove:hover {
+  color: var(--fail);
+  border-color: currentColor;
+}
+
+.rule-add,
+.rule-settings,
+.examples {
+  margin: 0.75rem 0 0;
+  color: var(--mute);
+  font-size: 0.95rem;
+}
+
+.rule-settings {
+  color: var(--ink);
+}
+
+.blank--small {
+  border-bottom-width: 1.5px;
+  font-weight: 550;
+}
+
+.link-button {
+  font: inherit;
+  color: var(--blue);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.link-button:hover {
+  color: var(--ink);
+}
+
+.rule-actions {
+  margin-top: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.rule-message {
+  margin: 0;
+  color: var(--fail);
+  font-weight: 500;
+}
+
+.rule-message:empty {
+  display: none;
+}
+
+.button {
+  font: 600 0.95rem/1.2 var(--sans);
+  color: #fff;
+  background: var(--blue);
+  border: 1px solid var(--blue);
+  border-radius: 8px;
+  padding: 0.5rem 0.85rem;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #2247b8;
+  border-color: #2247b8;
+}
+
+.button--quiet {
+  color: var(--ink);
+  background: transparent;
+  border-color: var(--line);
+  font-weight: 550;
+}
+
+.button--quiet:hover {
+  background: var(--paper);
+  border-color: var(--mute);
+}
+
+.button:disabled {
+  color: var(--mute);
+  background: transparent;
+  border-color: var(--line);
+  cursor: default;
+}
+
+/* The work area: the slip, and beside it the assistant and kept results */
+
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 46rem);
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 62rem) {
+  .work:has(.side > :not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 23rem);
+  }
+}
+
+/* The slip: what the desk hands back */
+
+.slip {
+  position: relative;
+  background: var(--sheet);
+  padding: clamp(1.1rem, 3vw, 1.9rem) clamp(1rem, 3vw, 1.9rem) 1.25rem;
+  margin-top: 9px;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 1px 0 var(--line), 0 14px 30px -22px rgba(15, 23, 41, 0.45);
+}
+
+/* A torn-off top edge, like a slip from a counter. */
+.slip::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -9px;
+  height: 9px;
+  background:
+    radial-gradient(circle at 9px 0, transparent 6.5px, var(--sheet) 7px) 0 0 / 18px 9px repeat-x;
+}
+
+.slip-empty {
+  margin: 0;
+  color: var(--mute);
+}
+
+.slip-example {
+  margin: 0 0 0.6rem;
+  color: var(--mute);
+  font-size: 0.92rem;
+}
+
+.slip-rule {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.35;
+}
+
+.slip-period {
+  margin: 0.35rem 0 0;
+  color: var(--mute);
+  font-size: 0.92rem;
+}
+
+.verdict {
+  margin: 1.2rem 0 0;
+  padding-left: 0.85rem;
+  border-left: 4px solid var(--note);
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.25rem);
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.verdict--good { border-left-color: var(--ok); }
+.verdict--mixed { border-left-color: var(--weak); }
+.verdict--bad { border-left-color: var(--fail); }
+
+.became {
+  margin: 1.35rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2.25rem;
+}
+
+.became-item dt {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--mute);
+  font-size: 0.92rem;
+}
+
+.became-item dt::before {
+  content: "";
+  width: 1.15rem;
+  border-top: 2.5px solid var(--blue);
+}
+
+.became-item--hold dt::before {
+  border-top: 2px solid var(--hold);
+}
+
+.became-item dd {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-figure {
+  margin: 0.6rem 0 0;
+}
+
+.chart svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.chart-grid { stroke: var(--line); stroke-width: 1; }
+.chart-start { stroke: var(--hold); stroke-width: 1; stroke-dasharray: 3 4; }
+.chart-tick { stroke: var(--hold); stroke-width: 1; }
+.chart-label { fill: var(--mute); font: 500 11px var(--sans); font-variant-numeric: tabular-nums; }
+.chart-hold { fill: none; stroke: var(--hold); stroke-width: 1.5; stroke-linejoin: round; }
+.chart-rule { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; }
+.chart-strip-empty { fill: var(--paper); }
+.chart-strip { fill: var(--blue); opacity: 0.75; }
+
+.chart-figure figcaption {
+  margin-top: 0.4rem;
+  color: var(--mute);
+  font-size: 0.86rem;
+  max-width: 70ch;
+}
+
+.slip-sub {
+  margin: 1.5rem 0 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.checks {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.check {
+  position: relative;
+  padding: 0.5rem 0 0.5rem 1.55rem;
+  border-top: 1px solid var(--line);
+  max-width: 72ch;
+}
+
+.check:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.check-mark {
+  position: absolute;
+  left: 0.1rem;
+  top: 0.92rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--note);
+}
+
+.check-word {
+  font-weight: 650;
+}
+
+/* Each status has its own shape as well as its own colour. */
+.check--ok .check-mark { background: var(--ok); border-radius: 50%; }
+.check--ok .check-word { color: var(--ok); }
+.check--weak .check-mark { background: var(--weak); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.check--weak .check-word { color: var(--weak); }
+.check--fail .check-mark { background: var(--fail); }
+.check--fail .check-word { color: var(--fail); }
+.check--note .check-mark { background: transparent; border: 2px solid var(--note); border-radius: 50%; }
+.check--note .check-word { color: var(--note); }
+
+.tries {
+  margin: 0.9rem 0 0;
+  padding: 0.6rem 0.8rem;
+  background: var(--blue-soft);
+  border-radius: 8px;
+  font-size: 0.94rem;
+  max-width: 72ch;
+}
+
+.more {
+  margin-top: 0.6rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.6rem;
+}
+
+.checks + .more,
+.tries + .more {
+  margin-top: 1.25rem;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.more summary {
+  cursor: pointer;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.more p {
+  margin: 0.6rem 0 0;
+  font-size: 0.94rem;
+  max-width: 70ch;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table {
+  border-collapse: collapse;
+  margin-top: 0.6rem;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.3rem 1.1rem 0.3rem 0;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  font-weight: 450;
+}
+
+.table thead th {
+  color: var(--mute);
+  font-weight: 500;
+}
+
+.table .num {
+  text-align: right;
+}
+
+.table .ahead {
+  font-weight: 680;
+}
+
+.table .up { color: var(--ok); }
+.table .down { color: var(--fail); }
+
+.link-field {
+  width: 100%;
+  margin-top: 0.5rem;
+  font: 0.85rem var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.4rem 0.5rem;
+}
+
+.fingerprint {
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+
+.figures {
+  margin: 0.6rem 0 0;
+  padding: 0.6rem 0.75rem;
+  background: var(--paper);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  overflow-x: auto;
+}
+
+.slip-actions {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.action-note {
+  color: var(--mute);
+  font-size: 0.9rem;
+}
+
+.slip-foot {
+  margin: 1rem 0 0;
+  color: var(--mute);
+  font-size: 0.88rem;
+}
+
+/* Kept results */
+
+.kept-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.kept-where {
+  margin: 0.15rem 0 0;
+  color: var(--mute);
+  font-size: 0.88rem;
+}
+
+.kept-list {
+  list-style: none;
+  margin: 0.6rem 0 0.75rem;
+  padding: 0;
+}
+
+.kept-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.kept-open {
+  flex: 1;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.kept-rule {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.3;
+}
+
+.kept-open:hover .kept-rule {
+  color: var(--blue);
+}
+
+.kept-verdict {
+  display: block;
+  color: var(--mute);
+  font-size: 0.88rem;
+}
+
+/* Reading pages */
+
+.prose {
+  max-width: 44rem;
+  padding: clamp(1.75rem, 5vw, 3.25rem) 0 1rem;
+}
+
+.prose h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 1.3rem + 3vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.prose h2 {
+  margin: 2.2rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.prose p,
+.prose li {
+  max-width: 68ch;
+}
+
+.prose p {
+  margin: 0.7rem 0 0;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0.6rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.prose li + li {
+  margin-top: 0.3rem;
+}
+
+.prose code {
+  font-size: 0.9em;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.05em 0.3em;
+  overflow-wrap: anywhere;
+}
+
+.prose pre {
+  margin: 0.8rem 0 0;
+  padding: 0.8rem 0.9rem;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  overflow-x: auto;
+}
+
+.prose pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+/* Foot */
+
+.foot {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 1.25rem var(--gutter) 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 0.88rem;
+}
+
+.foot p {
+  margin: 0.3rem 0 0;
+  max-width: 78ch;
+}
+
+@media (max-width: 30rem) {
+  .became-item dd {
+    font-size: 1.35rem;
+  }
+}
