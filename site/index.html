@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kestrel Test Desk: test a trading rule before you trade it</title>
+  <meta name="description" content="Write a trading rule as a plain sentence. The desk tests it on years of daily prices in your browser and shows what would have happened and how much that proves.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/desk.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 17.5 9.2 9l4 5.2L21 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="4" r="2" fill="currentColor"/></svg>
+      Kestrel Test Desk
+    </a>
+    <nav class="top-nav" aria-label="Pages">
+      <a href="how.html">How the test works</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bench" aria-labelledby="bench-title">
+      <h1 id="bench-title">Test it before you trade it.</h1>
+      <p class="lede">Fill in the blanks to write a trading rule. The desk runs it on every day of price history it has, here in your browser, and shows what would have happened and how much that proves.</p>
+      <form id="rule-form" class="rule" novalidate aria-label="Your rule">
+        <p class="rule-loading">Loading the price history…</p>
+      </form>
+      <p id="examples" class="examples"></p>
+      <noscript><p class="rule-message">This page needs JavaScript: the test runs in your browser, not on a server.</p></noscript>
+    </section>
+
+    <div class="work">
+      <section id="slip" class="slip" aria-label="Test result" aria-live="polite" hidden></section>
+      <aside class="side">
+        <section id="ask" class="ask" aria-label="Ask the desk" hidden></section>
+        <section id="kept" class="kept" aria-label="Kept results" hidden></section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>The desk tests rules on the past. It does not tell you what to buy and it can't see the future. Trading can lose you money.</p>
+    <p>Prices: <a href="https://coinmetrics.io/community-network-data/" rel="noopener">Coin Metrics Community Data</a>, used under <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener">CC BY-NC 4.0</a>, rounded to six digits. One closing price a day, in US dollars.</p>
+    <p>Free and open source. Built by the maker of <a href="https://kestreltrade.app/" rel="noopener">Kestrel Trade</a>.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
