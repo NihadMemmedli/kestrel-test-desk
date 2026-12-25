@@ -63,4 +63,4 @@ The desk reports what happened in the past. It does not recommend any trade.
 ## Licence
 
 MIT for this project's own code. The runtime, the price data and the fonts keep
-their own licences: see `LICENSE`.
+their own licences: see `NOTICE`.
