@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For other sites and their agents: Kestrel Test Desk</title>
+  <meta name="description" content="How another site's AI agent can ask Kestrel Test Desk to test a trading rule or check a claimed backtest result, and what it gets back.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/desk.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 17.5 9.2 9l4 5.2L21 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="4" r="2" fill="currentColor"/></svg>
+      Kestrel Test Desk
+    </a>
+    <nav class="top-nav" aria-label="Pages">
+      <a href="./">Test a rule</a>
+      <a href="how.html">How the test works</a>
+      <a href="agents.html" aria-current="page">For other sites</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="prose">
+      <h1>For other sites and their agents</h1>
+      <p>Any site built on the open agentic web can ask this desk to test a trading rule or to check a result someone quotes. Your agent asks in plain words, in your visitor's browser, and gets figures that ordinary code worked out. Nothing here needs an account, a key from us or a payment.</p>
+
+      <h2>When it is useful</h2>
+      <ul>
+        <li>A trading forum, newsletter or course quotes a rule and its result. Your agent can check the claim before your reader believes it.</li>
+        <li>A chat assistant is asked "would this have worked?". It can answer with a tested result and a link, not a guess.</li>
+        <li>A portfolio or learning site wants to show how a simple rule did against just holding the coin.</li>
+      </ul>
+
+      <h2>The address</h2>
+      <p>The desk's network is <code>https://nihadmemmedli.github.io/kestrel-test-desk/kestrel_test_desk</code>. Its manifest is at <a href="agent-manifest.json"><code>agent-manifest.json</code></a>.</p>
+      <p>To call it from a site made with the agentic-web kit, put that address in your agent's <code>tools</code>, add <code>https://nihadmemmedli.github.io</code> to your manifest's <code>allowed_peers</code>, and give it a name in <code>link_labels</code>. Your visitor sees a card and agrees before the first call.</p>
+
+      <h2>What the desk shares</h2>
+      <p>Three actions, and all three only read. They return what anyone gets by testing the same rule on the public page, so every site may call them.</p>
+      <ul>
+        <li><strong>get_rule_options</strong> lists the coins with the dates their prices cover, every kind of buy and sell condition with its limits, and what the desk can't test.</li>
+        <li><strong>test_rule</strong> tests one rule and returns the verdict, each check with its reason, the figures, and a link that opens the same test on this site.</li>
+        <li><strong>check_claim</strong> compares quoted figures with the desk's own result for the rule just tested, figure by figure.</li>
+      </ul>
+      <p>Keeping a result and removing kept results stay on this page. They belong to the visitor's own browser, and no other site can reach them.</p>
+
+      <h2>What to ask</h2>
+      <p>The desk's agent can't see your chat, so say the whole rule in one request: the coin, when to buy, when to sell, and the dates if they matter. For example:</p>
+      <p><em>"Test this rule on Bitcoin from 2018: buy when the price has fallen 10% in 7 days, sell after 14 days or at a 15% loss. The claim is that it made 300%. Is that right?"</em></p>
+      <p>Don't put names, emails or account details in a request. The desk needs none.</p>
+
+      <h2>What comes back</h2>
+      <ul>
+        <li>A verdict in plain words, such as "This rule lost money in this period."</li>
+        <li>The checks behind it: enough trades, both halves of the period, the result without the single best trade, higher costs, nearby versions of the rule, and buying on random days.</li>
+        <li>The figures to quote, and a link your visitor can open to see the chart and every trade.</li>
+        <li>The price file's fingerprint and last day, so two sites can tell they tested on the same data.</li>
+      </ul>
+      <p>The same rule on the same price file always gives the same figures. <a href="how.html">How the test works</a> has every detail.</p>
+
+      <h2>What the desk won't do</h2>
+      <ul>
+        <li>It doesn't say what to buy or sell, and it doesn't forecast.</li>
+        <li>It tests one coin at a time on one closing price a day. No short selling, leverage, futures or prices inside a day.</li>
+        <li>It never calls a rule safe or profitable. A result describes the past.</li>
+      </ul>
+
+      <h2>Limits and licence</h2>
+      <p>The site is static files. Your visitor's browser does the work, on the AI provider key your site already uses. The code is under the MIT licence at <a href="https://github.com/NihadMemmedli/kestrel-test-desk" rel="noopener">github.com/NihadMemmedli/kestrel-test-desk</a>. The price data is from Coin Metrics Community Data under CC BY-NC 4.0, which allows non-commercial use with attribution.</p>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <p>The desk tests rules on the past. It does not tell you what to buy and it can't see the future. Trading can lose you money.</p>
+    <p>Prices: <a href="https://coinmetrics.io/community-network-data/" rel="noopener">Coin Metrics Community Data</a>, used under <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener">CC BY-NC 4.0</a>, rounded to six digits. One closing price a day, in US dollars.</p>
+    <p>Free and <a href="https://github.com/NihadMemmedli/kestrel-test-desk" rel="noopener">open source</a>. Built by the maker of <a href="https://kestreltrade.app/" rel="noopener">Kestrel Trade</a>.</p>
+  </footer>
+
+</body>
+</html>
