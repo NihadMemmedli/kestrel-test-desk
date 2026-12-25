@@ -37,7 +37,20 @@
       <p id="announce" class="visually-hidden" role="status"></p>
       <section id="slip" class="slip" aria-label="Test result" hidden></section>
       <aside class="side">
-        <section id="ask" class="ask" aria-label="Ask the desk" hidden></section>
+        <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading">Ask the desk</h2>
+          <p>Say a rule in your own words and the assistant fills in the blanks and tests it. Code makes every figure; the assistant only explains.</p>
+          <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below. You confirm anything that can't be undone before it happens.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </section>
         <section id="kept" class="kept" aria-label="Kept results" hidden></section>
       </aside>
     </div>
@@ -50,5 +63,6 @@
   </footer>
 
   <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
 </body>
 </html>

@@ -307,7 +307,8 @@ export const page = {
   },
 
   linkFor(rule) {
-    const base = globalThis.location ? `${globalThis.location.origin}${globalThis.location.pathname}` : '';
+    // The page's own address, also when this runs in the bridge frame.
+    const base = globalThis.location ? new URL('../', import.meta.url).href : '';
     return `${base}#rule=${toBase64Url(JSON.stringify(rule))}`;
   },
 
