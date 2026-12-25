@@ -1,0 +1,82 @@
+{
+  "brand": "Kestrel Test Desk",
+  "networks": [
+    {
+      "name": "kestrel_test_desk",
+      "front_man": "test_desk",
+      "hocon": "./kestrel_test_desk.network.json",
+      "description": "Say a trading rule in plain words. The desk tests it on years of daily prices in your browser and tells you how much the result proves.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which coins can you test, and what kinds of rules?",
+        "Test this: buy Bitcoin when it has fallen 10% in a week, sell two weeks later or at a 15% loss.",
+        "Someone says buying Ether when its 14-day RSI is below 30 and selling above 60 made 300% since 2016. Is that right?",
+        "Keep the result that is on the page now.",
+        "Remove all my kept results.",
+        "Which coin should I buy tomorrow?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "kestrel_test_desk",
+    "front_man": "test_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2c56d8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "kestrel_test_desk",
+        "front_man": "test_desk",
+        "aliases": [
+          "kestrel_test_desk",
+          "test_desk"
+        ],
+        "url": "kestrel_test_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_rule_options",
+      "get_desk_state",
+      "test_rule",
+      "check_claim",
+      "keep_result",
+      "remove_all_kept_results"
+    ]
+  }
+}
