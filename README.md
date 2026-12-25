@@ -23,7 +23,9 @@ the test. Other sites' agents can call the desk too: see `site/agents.html`.
     result and the chart.
   - `data/prices-v1.json` is the price history (see below).
 - `tests/` holds the tests of the engine and of the page's operations:
-  `node --test tests/engine.test.mjs tests/page.test.mjs tests/actions.test.mjs`.
+  `node --test tests/engine.test.mjs tests/page.test.mjs tests/actions.test.mjs tests/assistant.test.mjs`.
+  The last one runs the published agent network on the kit's runtime with a
+  scripted model.
 - `tools/build_prices.mjs` rebuilds the price file.
 
 ## Run it
